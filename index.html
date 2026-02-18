@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kate Clarke Pottery — Handcrafted Ceramics, Vancouver</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="images/kc-logo.png">
+  <link rel="stylesheet" href="kate-clarke-font.css">
+  <style>
+    /* ═══════════════════════════════════════════════════════════════
+       DESIGN TOKENS
+    ═══════════════════════════════════════════════════════════════ */
+    :root {
+      --bg:            #E0E5EC;
+      --fg:            #3D4852;
+      --muted:         #6B7280;
+      --accent:        #F03F3F;
+      --accent-light:  #F47070;
+      --accent-teal:   #E8302A;
+
+      --sl: rgba(255, 255, 255, 0.55);   /* shadow light  */
+      --sd: rgba(163, 177, 198, 0.65);   /* shadow dark   */
+
+      --s-out:    9px 9px 16px var(--sd), -9px -9px 16px var(--sl);
+      --s-out-lg: 12px 12px 20px var(--sd), -12px -12px 20px var(--sl);
+      --s-out-sm: 5px 5px 10px var(--sd), -5px -5px 10px var(--sl);
+      --s-in:     inset 6px 6px 10px var(--sd), inset -6px -6px 10px var(--sl);
+      --s-in-lg:  inset 10px 10px 20px var(--sd), inset -10px -10px 20px var(--sl);
+      --s-in-sm:  inset 3px 3px 6px var(--sd), inset -3px -3px 6px var(--sl);
+
+      --r-card:  32px;
+      --r-base:  16px;
+      --r-inner: 12px;
+
+      --font-d: 'Plus Jakarta Sans', sans-serif;
+      --font-b: 'DM Sans', sans-serif;
+      --t: 300ms ease-out;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       RESET
+    ═══════════════════════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-b);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button { cursor: pointer; font-family: var(--font-b); border: none; background: none; }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+    @media (max-width: 768px) { .container { padding: 0 20px; } }
+
+    .sr-only { position: absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+    /* ═══════════════════════════════════════════════════════════════
+       TYPE HELPERS
+    ═══════════════════════════════════════════════════════════════ */
+    .display {
+      font-family: var(--font-d);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--fg);
+    }
+    .label-tag {
+      font-family: var(--font-b);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       ANIMATIONS
+    ═══════════════════════════════════════════════════════════════ */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-8px); }
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       BUTTONS
+    ═══════════════════════════════════════════════════════════════ */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-b);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 14px 32px;
+      border-radius: var(--r-base);
+      letter-spacing: 0.03em;
+      box-shadow: 6px 6px 12px rgba(240,63,63,0.35), -3px -3px 8px rgba(255,255,255,0.25);
+      transition: transform var(--t), box-shadow var(--t);
+    }
+    .btn-primary:hover  { transform: translateY(-2px); box-shadow: 9px 9px 18px rgba(240,63,63,0.45), -4px -4px 10px rgba(255,255,255,0.3); }
+    .btn-primary:active { transform: translateY(1px);  box-shadow: inset 4px 4px 8px rgba(0,0,0,0.2), inset -2px -2px 6px rgba(255,255,255,0.1); }
+    .btn-primary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-b);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 14px 32px;
+      border-radius: var(--r-base);
+      box-shadow: var(--s-out-sm);
+      transition: transform var(--t), box-shadow var(--t);
+    }
+    .btn-secondary:hover  { transform: translateY(-2px); box-shadow: var(--s-out-lg); }
+    .btn-secondary:active { transform: translateY(0.5px); box-shadow: var(--s-in-sm); }
+    .btn-secondary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    /* ═══════════════════════════════════════════════════════════════
+       NAVIGATION
+    ═══════════════════════════════════════════════════════════════ */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      box-shadow: var(--s-out-sm);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      padding: 0 40px;
+    }
+    .nav-logo img {
+      height: 56px;
+      width: auto;
+      filter: none;
+      transition: opacity var(--t);
+    }
+    .nav-logo:hover img { opacity: 0.6; }
+
+    .nav-links { display: flex; align-items: center; gap: 6px; }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: var(--r-base);
+      transition: color var(--t), box-shadow var(--t);
+    }
+    .nav-links a:hover    { color: var(--fg); box-shadow: var(--s-out-sm); }
+    .nav-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .nav-cta {
+      color: var(--accent) !important;
+      font-weight: 700 !important;
+      box-shadow: var(--s-out-sm) !important;
+      transition: transform var(--t), box-shadow var(--t) !important;
+    }
+    .nav-cta:hover  { transform: translateY(-1px); box-shadow: var(--s-out-lg) !important; }
+    .nav-cta:active { transform: translateY(0.5px); box-shadow: var(--s-in-sm) !important; }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 10px;
+      border-radius: var(--r-inner);
+      box-shadow: var(--s-out-sm);
+      background: var(--bg);
+      transition: box-shadow var(--t);
+    }
+    .nav-hamburger:hover  { box-shadow: var(--s-out); }
+    .nav-hamburger:active { box-shadow: var(--s-in-sm); }
+    .nav-hamburger span { display: block; width: 22px; height: 2px; background: var(--fg); border-radius: 2px; }
+
+    .nav-mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px 20px 20px;
+      border-top: 1px solid rgba(163,177,198,0.3);
+    }
+    .nav-mobile-menu a {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 12px 16px;
+      border-radius: var(--r-base);
+      transition: color var(--t), box-shadow var(--t);
+    }
+    .nav-mobile-menu a:hover { color: var(--fg); box-shadow: var(--s-out-sm); }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-inner { padding: 0 20px; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════════════════════════ */
+    .hero { padding: 96px 0 80px; }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .hero-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; display: flex; }
+    .hero-pill {
+      background: var(--bg);
+      box-shadow: var(--s-in-sm);
+      border-radius: 9999px;
+      padding: 6px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-pill-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--accent-teal);
+      box-shadow: 0 0 6px var(--accent-teal);
+    }
+    .hero-pill-text { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0.08em; }
+
+    /* ── Oversized headline with clip-reveal + fade ── */
+    .hero-headline {
+      font-size: clamp(72px, 11vw, 148px);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      margin-bottom: 36px;
+    }
+
+    /* Each line is clipped so text slides up into view */
+    .hero-line-clip {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.08em; /* prevents descender clipping */
+    }
+
+    /* The actual text node inside the clip — slides up on load */
+    .hero-line {
+      display: block;
+      transform: translateY(110%);
+      opacity: 0;
+      animation: lineReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .hero-line-clip:nth-child(1) .hero-line { animation-delay: 0.05s; }
+    .hero-line-clip:nth-child(2) .hero-line { animation-delay: 0.22s; }
+    .hero-line-clip:nth-child(3) .hero-line { animation-delay: 0.38s; }
+
+    @keyframes lineReveal {
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Fade-out gradient mask on the headline — ink-bleed effect */
+    .hero-headline {
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        black 55%,
+        rgba(0,0,0,0.85) 75%,
+        rgba(0,0,0,0.4) 90%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        black 55%,
+        rgba(0,0,0,0.85) 75%,
+        rgba(0,0,0,0.4) 90%,
+        transparent 100%
+      );
+    }
+
+    .hero-headline em { font-style: italic; color: var(--accent); }
+
+    /* Supporting content fades up after headline */
+    .hero-body {
+      font-size: 16px; color: var(--muted); line-height: 1.75;
+      max-width: 460px; margin-bottom: 40px;
+      opacity: 0; transform: translateY(20px);
+      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.65s forwards;
+    }
+    .hero-actions {
+      display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+      opacity: 0; transform: translateY(20px);
+      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.80s forwards;
+    }
+    .hero-eyebrow {
+      opacity: 0; transform: translateY(12px);
+      animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0s forwards;
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-stats { display: flex; gap: 12px; margin-top: 48px; }
+    .hero-stat {
+      background: var(--bg);
+      box-shadow: var(--s-out-sm);
+      border-radius: var(--r-base);
+      padding: 14px 20px;
+      text-align: center;
+      flex: 1;
+      transition: box-shadow var(--t), transform var(--t);
+    }
+    .hero-stat:hover { box-shadow: var(--s-out); transform: translateY(-2px); }
+    .hero-stat-num { font-family: var(--font-d); font-size: 22px; font-weight: 800; color: var(--fg); line-height: 1.1; }
+    .hero-stat-label { font-size: 11px; color: var(--muted); font-weight: 500; margin-top: 3px; }
+
+    /* Hero visual — spinner */
+    .hero-visual { position: relative; display: flex; justify-content: center; align-items: center; }
+
+    .hero-orbit {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .hero-orbit-1 { width: 480px; height: 480px; box-shadow: var(--s-in-sm); z-index: 0; opacity: 0.45; }
+    .hero-orbit-2 { width: 580px; height: 580px; box-shadow: var(--s-out-sm); z-index: -1; opacity: 0.28; }
+
+    /* Static shell — holds shadow + pulse ring, never rotates */
+    .hero-spinner-wrap {
+      position: relative;
+      z-index: 1;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      box-shadow: var(--s-out-lg);
+      flex-shrink: 0;
+    }
+
+    /* Subtle "drag me" pulse ring on first load — on the static wrap */
+    .hero-spinner-wrap::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 3px solid rgba(240,63,63,0.35);
+      animation: spinnerHint 2.2s cubic-bezier(0.4,0,0.6,1) 0.6s 3;
+      pointer-events: none;
+    }
+    @keyframes spinnerHint {
+      0%   { opacity: 0;   transform: scale(0.96); }
+      40%  { opacity: 1;   transform: scale(1.04); }
+      100% { opacity: 0;   transform: scale(1.10); }
+    }
+
+    /* Rotating disc — clips the image, no shadow of its own */
+    .hero-spinner {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+    .hero-spinner:active { cursor: grabbing; }
+    .hero-spinner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      pointer-events: none;
+      display: block;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-orbit-1, .hero-orbit-2 { width: 380px; height: 380px; }
+    }
+    @media (max-width: 768px) {
+      .hero { padding: 56px 0 48px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+      .hero-visual { order: -1; }
+      .hero-spinner-wrap { width: 280px; height: 280px; }
+      .hero-orbit-1, .hero-orbit-2 { display: none; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       MARQUEE
+    ═══════════════════════════════════════════════════════════════ */
+    .marquee-section {
+      overflow: hidden;
+      box-shadow: var(--s-in);
+      padding: 14px 0;
+      margin: 56px 0;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 55s linear infinite;
+      gap: 14px;
+      align-items: center;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+    .marquee-img {
+      width: 80px;
+      height: 80px;
+      border-radius: var(--r-inner);
+      object-fit: cover;
+      flex-shrink: 0;
+      box-shadow: var(--s-out-sm);
+      transition: transform 300ms ease, box-shadow 300ms ease;
+      display: block;
+    }
+    .marquee-img:hover {
+      transform: scale(1.1) translateY(-3px);
+      box-shadow: var(--s-out);
+    }
+    .marquee-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); opacity: 0.35; flex-shrink: 0; }
+
+    /* ═══════════════════════════════════════════════════════════════
+       COLLECTION
+    ═══════════════════════════════════════════════════════════════ */
+    .collection { padding: 80px 0; }
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 48px;
+      gap: 24px;
+    }
+    .section-header .display { font-size: clamp(36px, 4vw, 52px); margin-top: 10px; }
+    .section-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      padding: 10px 22px;
+      border-radius: var(--r-base);
+      box-shadow: var(--s-out-sm);
+      background: var(--bg);
+      transition: transform var(--t), box-shadow var(--t);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .section-link:hover  { transform: translateY(-1px); box-shadow: var(--s-out); }
+    .section-link:active { transform: translateY(0.5px); box-shadow: var(--s-in-sm); }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
+    .product-card {
+      background: var(--bg);
+      border-radius: var(--r-card);
+      box-shadow: var(--s-out);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform var(--t), box-shadow var(--t);
+    }
+    .product-card:hover  { transform: translateY(-5px); box-shadow: var(--s-out-lg); }
+    .product-card:active { transform: translateY(0);    box-shadow: var(--s-in); }
+
+    .product-card-img {
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      background: #d4d9e2;
+      border-radius: var(--r-card) var(--r-card) 0 0;
+    }
+    .product-card-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 500ms cubic-bezier(.25,.46,.45,.94);
+    }
+    .product-card:hover .product-card-img img { transform: scale(1.07); }
+
+    .product-card-info { padding: 18px 20px 22px; }
+    .product-card-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+    .product-brand  { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+    .product-price  { font-family: var(--font-d); font-size: 15px; font-weight: 700; color: var(--fg); }
+    .product-name   { font-family: var(--font-d); font-size: 15px; font-weight: 600; color: var(--fg); line-height: 1.3; }
+    .product-card-add {
+      margin-top: 14px;
+      width: 100%;
+      background: var(--bg);
+      box-shadow: var(--s-out-sm);
+      border-radius: var(--r-base);
+      padding: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      text-transform: uppercase;
+      transition: transform var(--t), box-shadow var(--t), color var(--t);
+    }
+    .product-card-add:hover  { color: var(--accent); box-shadow: var(--s-out); transform: translateY(-1px); }
+    .product-card-add:active { box-shadow: var(--s-in-sm); transform: translateY(0.5px); }
+    .product-card-add:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    @media (max-width: 1024px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px)  { .product-grid { grid-template-columns: 1fr; } }
+
+    /* ═══════════════════════════════════════════════════════════════
+       EDITORIAL
+    ═══════════════════════════════════════════════════════════════ */
+    .editorial { padding: 80px 0; }
+    .editorial-inner {
+      background: var(--bg);
+      border-radius: var(--r-card);
+      box-shadow: var(--s-out);
+      padding: 64px;
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .editorial-left-tag { margin-bottom: 20px; }
+    .editorial-left-headline { font-size: clamp(38px, 4.5vw, 58px); margin-bottom: 24px; }
+    .editorial-left-headline em { font-style: normal; color: var(--accent); }
+    .editorial-left-body { font-size: 15px; color: var(--muted); line-height: 1.8; margin-bottom: 36px; }
+
+    .editorial-right { position: relative; }
+    .editorial-img-wrap {
+      border-radius: var(--r-card);
+      overflow: hidden;
+      box-shadow: var(--s-out);
+      transition: transform var(--t), box-shadow var(--t);
+    }
+    .editorial-img-wrap:hover { transform: translateY(-4px); box-shadow: var(--s-out-lg); }
+    .editorial-img-wrap img {
+      width: 100%; aspect-ratio: 4/3; object-fit: cover;
+      transition: transform 600ms cubic-bezier(.25,.46,.45,.94);
+    }
+    .editorial-img-wrap:hover img { transform: scale(1.05); }
+
+    .editorial-float {
+      position: absolute;
+      bottom: -24px; right: -20px;
+      background: var(--bg);
+      border-radius: var(--r-base);
+      box-shadow: var(--s-out);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      animation: float 4s ease-in-out infinite 1s;
+    }
+    .editorial-float-icon {
+      width: 44px; height: 44px;
+      border-radius: var(--r-inner);
+      box-shadow: var(--s-in-lg);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .editorial-float-main { font-family: var(--font-d); font-size: 13px; font-weight: 700; color: var(--fg); }
+    .editorial-float-sub  { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    @media (max-width: 1024px) {
+      .editorial-inner { grid-template-columns: 1fr; padding: 40px; gap: 40px; }
+      .editorial-float { bottom: -14px; right: 0; }
+    }
+    @media (max-width: 480px) { .editorial-inner { padding: 28px; } }
+
+    /* ═══════════════════════════════════════════════════════════════
+       PROCESS
+    ═══════════════════════════════════════════════════════════════ */
+    .process { padding: 80px 0; }
+    .process-header { text-align: center; margin-bottom: 56px; }
+    .process-header .display { font-size: clamp(36px, 4vw, 52px); margin-top: 12px; }
+    .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .process-card {
+      background: var(--bg);
+      border-radius: var(--r-card);
+      box-shadow: var(--s-out);
+      padding: 40px 32px;
+      transition: transform var(--t), box-shadow var(--t);
+    }
+    .process-card:hover { transform: translateY(-4px); box-shadow: var(--s-out-lg); }
+
+    .process-num-well {
+      width: 56px; height: 56px;
+      border-radius: var(--r-inner);
+      box-shadow: var(--s-in-lg);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 28px;
+    }
+    .process-num   { font-family: var(--font-d); font-size: 20px; font-weight: 800; color: var(--accent); }
+    .process-title { font-family: var(--font-d); font-size: 20px; font-weight: 700; color: var(--fg); margin-bottom: 14px; }
+    .process-body  { font-size: 14px; color: var(--muted); line-height: 1.75; }
+
+    @media (max-width: 768px) { .process-grid { grid-template-columns: 1fr; } }
+
+    /* ═══════════════════════════════════════════════════════════════
+       COMMISSION
+    ═══════════════════════════════════════════════════════════════ */
+    .commission { padding: 80px 0; }
+    .commission-inner {
+      background: var(--bg);
+      border-radius: var(--r-card);
+      box-shadow: var(--s-in-lg);
+      padding: 72px 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .commission-text .label-tag { margin-bottom: 16px; }
+    .commission-headline { font-size: clamp(32px, 3.5vw, 48px); margin-bottom: 16px; }
+    .commission-body { font-size: 15px; color: var(--muted); line-height: 1.75; max-width: 520px; margin-bottom: 36px; }
+
+    /* Concentric decorative rings */
+    .commission-deco { position: relative; flex-shrink: 0; width: 280px; height: 280px; }
+    .commission-ring {
+      border-radius: 50%;
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .commission-ring-1 { width: 280px; height: 280px; box-shadow: var(--s-out-sm); opacity: 0.45; }
+    .commission-ring-2 { width: 190px; height: 190px; box-shadow: var(--s-in-sm);  opacity: 0.55; }
+    .commission-ring-3 { width: 100px; height: 100px; box-shadow: var(--s-out-sm); opacity: 0.65; background: var(--bg); }
+
+    @media (max-width: 768px) {
+      .commission-inner { flex-direction: column; padding: 40px 28px; }
+      .commission-deco  { display: none; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       ABOUT
+    ═══════════════════════════════════════════════════════════════ */
+    .about { padding: 80px 0; }
+    .about-inner { display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px; align-items: center; }
+
+    .about-img-outer { position: relative; }
+    .about-img-frame {
+      border-radius: var(--r-card);
+      box-shadow: var(--s-out);
+      overflow: hidden;
+      transition: transform var(--t), box-shadow var(--t);
+    }
+    .about-img-frame:hover { transform: translateY(-4px); box-shadow: var(--s-out-lg); }
+    .about-img-frame img {
+      width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: center top;
+      transition: transform 600ms cubic-bezier(.25,.46,.45,.94);
+    }
+    .about-img-frame:hover img { transform: scale(1.04); }
+
+    .about-float-pill {
+      position: absolute;
+      top: 24px; right: -20px;
+      background: var(--bg);
+      border-radius: 9999px;
+      box-shadow: var(--s-out);
+      padding: 10px 20px 10px 12px;
+      display: flex; align-items: center; gap: 10px;
+      animation: float 5s ease-in-out infinite 0.5s;
+    }
+    .about-float-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent-teal); box-shadow: 0 0 8px var(--accent-teal); }
+    .about-float-text { font-size: 12px; font-weight: 600; color: var(--fg); }
+
+    .about-tag { margin-bottom: 16px; }
+    .about-headline { font-size: clamp(36px, 4vw, 52px); margin-bottom: 24px; }
+    .about-body { font-size: 15px; color: var(--muted); line-height: 1.8; margin-bottom: 36px; }
+    .about-body p + p { margin-top: 16px; }
+
+    @media (max-width: 768px) {
+      .about-inner { grid-template-columns: 1fr; gap: 40px; }
+      .about-float-pill { right: 0; top: 16px; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       TESTIMONIALS
+    ═══════════════════════════════════════════════════════════════ */
+    .testimonials { padding: 80px 0; }
+    .testimonials-header { text-align: center; margin-bottom: 52px; }
+    .testimonials-header .display { font-size: clamp(36px, 4vw, 52px); margin-top: 12px; }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+
+    .testimonial-card {
+      background: var(--bg);
+      border-radius: var(--r-card);
+      box-shadow: var(--s-out);
+      padding: 36px 32px;
+      transition: transform var(--t), box-shadow var(--t);
+    }
+    .testimonial-card:hover { transform: translateY(-4px); box-shadow: var(--s-out-lg); }
+
+    .testimonial-stars { display: flex; gap: 5px; margin-bottom: 20px; }
+    .testimonial-star {
+      width: 22px; height: 22px;
+      background: var(--bg);
+      border-radius: var(--r-inner);
+      box-shadow: var(--s-in-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; color: var(--accent);
+    }
+    .testimonial-quote { font-size: 14px; color: var(--muted); line-height: 1.8; font-style: italic; margin-bottom: 28px; }
+    .testimonial-author { display: flex; align-items: center; gap: 14px; }
+    .testimonial-avatar {
+      width: 44px; height: 44px;
+      border-radius: var(--r-inner);
+      box-shadow: var(--s-in);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-d); font-size: 13px; font-weight: 800; color: var(--accent);
+      flex-shrink: 0;
+    }
+    .testimonial-name     { font-family: var(--font-d); font-size: 14px; font-weight: 700; color: var(--fg); }
+    .testimonial-location { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    @media (max-width: 768px) { .testimonials-grid { grid-template-columns: 1fr; } }
+
+    /* ═══════════════════════════════════════════════════════════════
+       INSTAGRAM GRID
+    ═══════════════════════════════════════════════════════════════ */
+    .insta-section { padding: 80px 0; }
+    .insta-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 40px; gap: 24px; }
+    .insta-header .display { font-size: clamp(36px, 4vw, 52px); margin-top: 12px; }
+    .insta-handle {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--bg); box-shadow: var(--s-out-sm);
+      border-radius: var(--r-base);
+      padding: 10px 20px;
+      font-size: 13px; font-weight: 600; color: var(--accent);
+      transition: transform var(--t), box-shadow var(--t);
+      flex-shrink: 0;
+    }
+    .insta-handle:hover { transform: translateY(-1px); box-shadow: var(--s-out); }
+
+    .insta-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+    .insta-tile {
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: var(--r-base);
+      overflow: hidden;
+      box-shadow: var(--s-out-sm);
+      cursor: pointer;
+      transition: transform var(--t), box-shadow var(--t);
+    }
+    .insta-tile:hover { transform: translateY(-3px) scale(1.03); box-shadow: var(--s-out-lg); }
+    .insta-tile img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 500ms cubic-bezier(.25,.46,.45,.94);
+    }
+    .insta-tile:hover img { transform: scale(1.1); }
+    .insta-overlay {
+      position: absolute; inset: 0;
+      background: rgba(61,72,82,0.78);
+      opacity: 0;
+      display: flex; align-items: flex-end;
+      padding: 12px;
+      transition: opacity 300ms ease;
+      backdrop-filter: blur(2px);
+    }
+    .insta-tile:hover .insta-overlay { opacity: 1; }
+    .insta-overlay-text { font-size: 10px; font-weight: 600; color: #fff; line-height: 1.4; }
+
+    @media (max-width: 1024px) { .insta-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 480px)  { .insta-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    /* ═══════════════════════════════════════════════════════════════
+       NEWSLETTER
+    ═══════════════════════════════════════════════════════════════ */
+    .newsletter { padding: 80px 0; }
+    .newsletter-inner {
+      background: var(--bg);
+      border-radius: var(--r-card);
+      box-shadow: var(--s-out);
+      padding: 64px;
+      display: flex; align-items: center; justify-content: space-between; gap: 48px;
+    }
+    .newsletter-text .display { font-size: clamp(28px, 3vw, 42px); margin-top: 12px; }
+    .newsletter-sub { font-size: 14px; color: var(--muted); margin-top: 12px; line-height: 1.7; max-width: 380px; }
+    .newsletter-form { display: flex; gap: 12px; align-items: center; flex-shrink: 0; }
+    .newsletter-input {
+      background: var(--bg);
+      box-shadow: var(--s-in-lg);
+      border: none; outline: none;
+      border-radius: var(--r-base);
+      padding: 14px 22px;
+      font-family: var(--font-b); font-size: 14px; color: var(--fg);
+      width: 260px;
+      transition: box-shadow var(--t);
+    }
+    .newsletter-input::placeholder { color: #A0AEC0; }
+    .newsletter-input:focus { box-shadow: var(--s-in-lg), 0 0 0 3px rgba(240,63,63,0.2); }
+    .newsletter-input:focus-visible { outline: none; }
+
+    @media (max-width: 1024px) {
+      .newsletter-inner { flex-direction: column; align-items: flex-start; padding: 40px; }
+      .newsletter-form  { flex-direction: column; align-items: stretch; width: 100%; }
+      .newsletter-input { width: 100%; }
+    }
+    @media (max-width: 480px) { .newsletter-inner { padding: 28px; } }
+
+    /* ═══════════════════════════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════════════════════════ */
+    .footer { padding: 48px 0 0; }
+    .footer-inner {
+      background: var(--bg);
+      border-radius: var(--r-card) var(--r-card) 0 0;
+      box-shadow: var(--s-out);
+      padding: 56px 56px 40px;
+    }
+    .footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+    .footer-logo img {
+      height: 52px; width: auto; margin-bottom: 16px;
+      filter: none;
+    }
+    .footer-tagline { font-size: 13px; color: var(--muted); line-height: 1.7; max-width: 260px; }
+    .footer-col-label {
+      font-family: var(--font-d); font-size: 12px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg); margin-bottom: 20px;
+    }
+    .footer-links-list { display: flex; flex-direction: column; gap: 10px; }
+    .footer-links-list a { font-size: 13px; color: var(--muted); transition: color var(--t); }
+    .footer-links-list a:hover { color: var(--accent); }
+    .footer-bottom {
+      border-top: 1px solid rgba(163,177,198,0.4);
+      padding-top: 28px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .footer-copy  { font-size: 12px; color: var(--muted); }
+    .footer-legal { display: flex; gap: 20px; }
+    .footer-legal a { font-size: 12px; color: var(--muted); transition: color var(--t); }
+    .footer-legal a:hover { color: var(--accent); }
+
+    @media (max-width: 1024px) { .footer-top { grid-template-columns: 1fr 1fr; gap: 36px; } }
+    @media (max-width: 480px)  {
+      .footer-top   { grid-template-columns: 1fr; }
+      .footer-inner { padding: 36px 24px 28px; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       FOCUS / ACCESSIBILITY
+    ═══════════════════════════════════════════════════════════════ */
+    *:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+    /* ═══════════════════════════════════════════════════════════════
+       GOOEY GRADIENT BACKGROUND
+       Fixed behind everything — pastel pottery-studio palette
+    ═══════════════════════════════════════════════════════════════ */
+    #goo-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+      /* Base matches the neumorphic surface exactly */
+      background: var(--bg);
+    }
+    /* Hidden SVG hosts the goo filter */
+    #goo-bg svg {
+      position: absolute;
+      width: 0; height: 0;
+      pointer-events: none;
+    }
+    #goo-container {
+      /* The goo filter merges blobs then blurs — keep blur low so they stay subtle */
+      filter: url(#goo-filter) blur(28px);
+      width: 100%; height: 100%;
+      position: absolute;
+      inset: 0;
+      /* Slightly reduce opacity so neumorphic surface colour stays dominant */
+      opacity: 0.42;
+    }
+
+    /* ── Blob shared styles ── */
+    .goo-blob {
+      position: absolute;
+      border-radius: 50%;
+      mix-blend-mode: multiply;
+    }
+
+    /* Warm coral — primary brand red, soft */
+    .goo-b1 {
+      width: 120%; height: 120%;
+      top: calc(50% - 60%); left: calc(50% - 60%);
+      background: radial-gradient(circle at center, rgba(240,120,110,0.72) 0, rgba(240,120,110,0) 60%) no-repeat;
+      transform-origin: center center;
+      animation: blobVertical 28s ease infinite;
+    }
+    /* Pale rose / blush */
+    .goo-b2 {
+      width: 120%; height: 120%;
+      top: calc(50% - 60%); left: calc(50% - 60%);
+      background: radial-gradient(circle at center, rgba(245,175,165,0.65) 0, rgba(245,175,165,0) 60%) no-repeat;
+      transform-origin: calc(50% - 360px);
+      animation: blobCircle 22s reverse infinite;
+    }
+    /* Warm cream / ivory */
+    .goo-b3 {
+      width: 120%; height: 120%;
+      top: calc(50% - 60% + 180px); left: calc(50% - 60% - 420px);
+      background: radial-gradient(circle at center, rgba(240,210,195,0.68) 0, rgba(240,210,195,0) 60%) no-repeat;
+      transform-origin: calc(50% + 360px);
+      animation: blobCircle 38s linear infinite;
+    }
+    /* Soft peach */
+    .goo-b4 {
+      width: 120%; height: 120%;
+      top: calc(50% - 60%); left: calc(50% - 60%);
+      background: radial-gradient(circle at center, rgba(248,190,175,0.58) 0, rgba(248,190,175,0) 60%) no-repeat;
+      transform-origin: calc(50% - 180px);
+      animation: blobHorizontal 36s ease infinite;
+      opacity: 0.80;
+    }
+    /* Deep coral — wider sweep */
+    .goo-b5 {
+      width: 200%; height: 200%;
+      top: calc(50% - 100%); left: calc(50% - 100%);
+      background: radial-gradient(circle at center, rgba(235,145,130,0.45) 0, rgba(235,145,130,0) 60%) no-repeat;
+      transform-origin: calc(50% - 700px) calc(50% + 180px);
+      animation: blobCircle 24s ease infinite;
+    }
+    /* Golden amber */
+    .goo-b6 {
+      width: 110%; height: 110%;
+      top: calc(50% - 55% - 100px); left: calc(50% - 55% + 200px);
+      background: radial-gradient(circle at center, rgba(230,175,80,0.60) 0, rgba(230,175,80,0) 60%) no-repeat;
+      transform-origin: calc(50% + 280px) calc(50% - 120px);
+      animation: blobCircle 32s ease infinite;
+      mix-blend-mode: multiply;
+    }
+    /* Dusty mauve / warm purple */
+    .goo-b7 {
+      width: 110%; height: 110%;
+      top: calc(50% - 55% + 120px); left: calc(50% - 55% - 160px);
+      background: radial-gradient(circle at center, rgba(195,140,175,0.55) 0, rgba(195,140,175,0) 60%) no-repeat;
+      transform-origin: calc(50% - 240px) calc(50% + 200px);
+      animation: blobHorizontal 44s ease infinite reverse;
+      mix-blend-mode: multiply;
+    }
+    /* Warm terracotta orange */
+    .goo-b8 {
+      width: 100%; height: 100%;
+      top: calc(50% - 50% + 60px); left: calc(50% - 50% + 100px);
+      background: radial-gradient(circle at center, rgba(225,125,75,0.58) 0, rgba(225,125,75,0) 60%) no-repeat;
+      transform-origin: calc(50% + 320px) calc(50% - 80px);
+      animation: blobVertical 34s ease infinite reverse;
+      mix-blend-mode: multiply;
+    }
+    /* Mouse-follow blob */
+    #goo-interactive {
+      position: absolute;
+      width: 100%; height: 100%;
+      top: -50%; left: -50%;
+      background: radial-gradient(circle at center, rgba(240,100,90,0.45) 0, rgba(240,100,90,0) 50%) no-repeat;
+      mix-blend-mode: multiply;
+      opacity: 0.55;
+    }
+
+    @keyframes blobCircle {
+      0%   { transform: rotate(0deg); }
+      50%  { transform: rotate(180deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes blobVertical {
+      0%,100% { transform: translateY(-45%); }
+      50%     { transform: translateY(45%); }
+    }
+    @keyframes blobHorizontal {
+      0%,100% { transform: translateX(-45%) translateY(-8%); }
+      50%     { transform: translateX(45%) translateY(8%); }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       PARALLAX DUST / FLECK PARTICLES  (box-shadow technique)
+       Three layers drift downward at different speeds —
+       seamless loop via a duplicate child div at top: 2000px
+    ═══════════════════════════════════════════════════════════════ */
+
+    /* downward drift: 0 → +2000px  (gravity / settling dust) */
+    @keyframes dustDrift {
+      from { transform: translateY(0); }
+      to   { transform: translateY(2000px); }
+    }
+
+    /* Shared wrapper: fixed, behind content, pointer-events off */
+    .dust-layer {
+      position: fixed;
+      top: 0; left: 0;
+      background: transparent;
+      pointer-events: none;
+      z-index: -1;
+      border-radius: 50%;    /* makes box-shadow dots render as circles */
+      /* shadows set by JS at runtime */
+    }
+    /* The "after" duplicate that fills the gap as the layer drifts away */
+    .dust-layer-repeat {
+      position: absolute;
+      left: 0;
+      top: -2000px;          /* sits above, slides into view as parent drifts down */
+      background: transparent;
+      border-radius: 50%;    /* must match parent for consistent circle rendering */
+    }
+
+    /* Layer sizing matches the star component (1px / 2px / 3px) */
+    #dust-s { width: 1px; height: 1px; }
+    #dust-m { width: 2px; height: 2px; }
+    #dust-l { width: 3px; height: 3px; }
+
+    #dust-s .dust-layer-repeat { width: 1px; height: 1px; }
+    #dust-m .dust-layer-repeat { width: 2px; height: 2px; }
+    #dust-l .dust-layer-repeat { width: 3px; height: 3px; }
+
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       GOOEY GRADIENT BACKGROUND (fixed, z-index -2)
+  ════════════════════════════════════════════════════════════════ -->
+  <div id="goo-bg" aria-hidden="true">
+    <!-- SVG filter that creates the liquid "merge" effect -->
+    <svg xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="goo-filter">
+          <!-- Blur blobs together -->
+          <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur" />
+          <!-- Threshold: matrix values push alpha edges to sharp/merged -->
+          <feColorMatrix
+            in="blur"
+            mode="matrix"
+            values="1 0 0 0 0
+                    0 1 0 0 0
+                    0 0 1 0 0
+                    0 0 0 22 -10"
+            result="goo" />
+          <feBlend in="SourceGraphic" in2="goo" />
+        </filter>
+      </defs>
+    </svg>
+
+    <div id="goo-container">
+      <div class="goo-blob goo-b1"></div>
+      <div class="goo-blob goo-b2"></div>
+      <div class="goo-blob goo-b3"></div>
+      <div class="goo-blob goo-b4"></div>
+      <div class="goo-blob goo-b5"></div>
+      <div class="goo-blob goo-b6"></div>
+      <div class="goo-blob goo-b7"></div>
+      <div class="goo-blob goo-b8"></div>
+      <div id="goo-interactive"></div>
+    </div>
+  </div>
+
+  <!-- ── Parallax dust / fleck layers (box-shadow technique) ── -->
+  <!-- Layer 1: fine dust — 700 particles, slow (65s) -->
+  <div id="dust-s" class="dust-layer" aria-hidden="true">
+    <div class="dust-layer-repeat"></div>
+  </div>
+  <!-- Layer 2: medium grit — 250 particles, mid (120s) -->
+  <div id="dust-m" class="dust-layer" aria-hidden="true">
+    <div class="dust-layer-repeat"></div>
+  </div>
+  <!-- Layer 3: coarse flecks — 100 particles, fast (180s) -->
+  <div id="dust-l" class="dust-layer" aria-hidden="true">
+    <div class="dust-layer-repeat"></div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       NAVIGATION
+  ════════════════════════════════════════════════════════════════ -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" aria-label="Kate Clarke Pottery home">
+        <img src="images/kc-logo.png" alt="Kate Clarke Pottery">
+      </a>
+
+      <div class="nav-links" role="list">
+        <a href="#collection"  role="listitem">Collection</a>
+        <a href="#process"     role="listitem">Process</a>
+        <a href="#commissions" role="listitem">Commissions</a>
+        <a href="#about"       role="listitem">About</a>
+        <a href="#contact" class="nav-cta" role="listitem">Get In Touch</a>
+      </div>
+
+      <button class="nav-hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="nav-mobile-menu" id="mobile-menu" role="menu" hidden>
+      <a href="#collection"  role="menuitem">Collection</a>
+      <a href="#process"     role="menuitem">Process</a>
+      <a href="#commissions" role="menuitem">Commissions</a>
+      <a href="#about"       role="menuitem">About</a>
+      <a href="#contact"     role="menuitem">Get In Touch</a>
+    </div>
+  </nav>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       HERO
+  ════════════════════════════════════════════════════════════════ -->
+  <section class="hero" aria-label="Hero">
+    <div class="container">
+      <div class="hero-inner">
+
+        <div class="hero-text">
+
+          <h1 class="display hero-headline">
+            <span class="hero-line-clip"><span class="hero-line">Throw.</span></span>
+            <span class="hero-line-clip"><span class="hero-line"><em>Glaze.</em></span></span>
+            <span class="hero-line-clip"><span class="hero-line">Fire.</span></span>
+          </h1>
+
+          <p class="hero-body">
+            Every mug, bowl, and vase starts as a lump of reclaimed stoneware and ends as something you reach for every morning. Wheel-thrown in Vancouver. Glazed by hand. Made to last.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#collection" class="btn-primary">Shop Collection</a>
+            <a href="#process"    class="btn-secondary">See the Process</a>
+          </div>
+
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-orbit hero-orbit-1" aria-hidden="true"></div>
+          <div class="hero-orbit hero-orbit-2" aria-hidden="true"></div>
+
+          <div class="hero-spinner-wrap">
+            <div class="hero-spinner" id="hero-spinner" aria-label="Spinning pottery wheel — drag to spin">
+              <img src="Pottery Wheel.png" alt="Top-down view of a pottery wheel with spinning clay" loading="eager">
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       MARQUEE
+  ════════════════════════════════════════════════════════════════ -->
+  <div class="marquee-section" aria-hidden="true">
+    <div class="marquee-track">
+      <!-- Set A — 12 images, one per distinct product -->
+      <img class="marquee-img" src="images/products/01-sculptural-green-vessel/35801776_Unknown.jpg"   alt="">
+      <div class="marquee-dot"></div>
+      <img class="marquee-img" src="images/products/02-speckled-colour-bowls/36328768_Unknown.jpg"    alt="">
+      <div class="marquee-dot"></div>
+      <img class="marquee-img" src="images/products/03-pink-navy-ribbed-cup/36592320_Unknown.jpg"     alt="">
+      <div class="marquee-dot"></div>
+      <img class="marquee-img" src="images/products/04-blue-marbled-ribbed-cup/36855056_Unknown.jpg"  alt="">
+      <div class="marquee-dot"></div>
+      <img class="marquee-img" src="images/products/05-red-spiral-dish/37117664_Unknown.jpg"          alt="">
+      <div class="marquee-dot"></div>
+      <img class="marquee-img" src="images/products/06-perforated-speckled-bowl/37381152_Unknown.jpg" alt="">
+      <div class="marquee-dot"></div>
+      <img class="marquee-img" src="images/products/07-crystalline-glaze-dish/37907008_Unknown.jpg"   alt="">
+      <div class="marquee-dot"></div>
+      <img class="marquee-img" src="images/products/08-red-navy-cylinder-cup/38170576_Unknown.jpg"    alt="">
+      <div class="marquee-dot"></div>
+      <img class="marquee-img" src="images/products/09-tall-white-bottle-vase/38537520_Unknown.jpg"   alt="">
+      <div class="marquee-dot"></div>
+      <img class="marquee-img" src="images/products/10-blue-stripe-cylinder-cup/39064352_Unknown.jpg" alt="">
+      <div class="marquee-dot"></div>
+      <img class="marquee-img" src="images/products/11-black-white-mug/39327184_Unknown.jpg"          alt="">
+      <div class="marquee-dot"></div>
+      <img class="marquee-img" src="images/products/13-rainbow-ribbed-cups/39853696_Unknown.jpg"      alt="">
+      <div class="marquee-dot"></div>
+      <img class="marquee-img" src="images/products/14-drip-glaze-cups/40378576_Unknown.jpg"          alt="">
+      <div class="marquee-dot"></div>
+      <img class="marquee-img" src="images/products/15-dalmatian-speckle-cups/F3C80616-C64D-4B7F-AF14-7A60BDBBEC45.jpg" alt="">
+      <div class="marquee-dot"></div>
+      <img class="marquee-img" src="images/products/19-yellow-mug/1F74ED5E-6A81-4BAE-9C3A-31CE76FE42A3.jpg" alt="">
+      <div class="marquee-dot"></div>
+      <img class="marquee-img" src="images/studio/IMG_6672.jpg"                                        alt="">
+      <div class="marquee-dot"></div>
+      <!-- Set B — exact duplicate for seamless infinite loop -->
+      <img class="marquee-img" src="images/products/01-sculptural-green-vessel/35801776_Unknown.jpg"   alt="">
+      <div class="marquee-dot"></div>
+      <img class="marquee-img" src="images/products/02-speckled-colour-bowls/36328768_Unknown.jpg"    alt="">
+      <div class="marquee-dot"></div>
+      <img class="marquee-img" src="images/products/03-pink-navy-ribbed-cup/36592320_Unknown.jpg"     alt="">
+      <div class="marquee-dot"></div>
+      <img class="marquee-img" src="images/products/04-blue-marbled-ribbed-cup/36855056_Unknown.jpg"  alt="">
+      <div class="marquee-dot"></div>
+      <img class="marquee-img" src="images/products/05-red-spiral-dish/37117664_Unknown.jpg"          alt="">
+      <div class="marquee-dot"></div>
+      <img class="marquee-img" src="images/products/06-perforated-speckled-bowl/37381152_Unknown.jpg" alt="">
+      <div class="marquee-dot"></div>
+      <img class="marquee-img" src="images/products/07-crystalline-glaze-dish/37907008_Unknown.jpg"   alt="">
+      <div class="marquee-dot"></div>
+      <img class="marquee-img" src="images/products/08-red-navy-cylinder-cup/38170576_Unknown.jpg"    alt="">
+      <div class="marquee-dot"></div>
+      <img class="marquee-img" src="images/products/09-tall-white-bottle-vase/38537520_Unknown.jpg"   alt="">
+      <div class="marquee-dot"></div>
+      <img class="marquee-img" src="images/products/10-blue-stripe-cylinder-cup/39064352_Unknown.jpg" alt="">
+      <div class="marquee-dot"></div>
+      <img class="marquee-img" src="images/products/11-black-white-mug/39327184_Unknown.jpg"          alt="">
+      <div class="marquee-dot"></div>
+      <img class="marquee-img" src="images/products/13-rainbow-ribbed-cups/39853696_Unknown.jpg"      alt="">
+      <div class="marquee-dot"></div>
+      <img class="marquee-img" src="images/products/14-drip-glaze-cups/40378576_Unknown.jpg"          alt="">
+      <div class="marquee-dot"></div>
+      <img class="marquee-img" src="images/products/15-dalmatian-speckle-cups/F3C80616-C64D-4B7F-AF14-7A60BDBBEC45.jpg" alt="">
+      <div class="marquee-dot"></div>
+      <img class="marquee-img" src="images/products/19-yellow-mug/1F74ED5E-6A81-4BAE-9C3A-31CE76FE42A3.jpg" alt="">
+      <div class="marquee-dot"></div>
+      <img class="marquee-img" src="images/studio/IMG_6672.jpg"                                        alt="">
+      <div class="marquee-dot"></div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       COLLECTION
+  ════════════════════════════════════════════════════════════════ -->
+  <section class="collection" id="collection" aria-label="Product collection">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="label-tag">Current Collection</div>
+          <h2 class="display">The Spring<br>Release</h2>
+        </div>
+        <a href="#" class="section-link">View All Pieces →</a>
+      </div>
+
+      <div class="product-grid">
+
+        <article class="product-card">
+          <div class="product-card-img">
+            <img src="images/products/11-black-white-mug/39327136_Unknown.jpg" alt="Half-Dip Mug in Onyx" loading="lazy">
+          </div>
+          <div class="product-card-info">
+            <div class="product-card-meta">
+              <span class="product-brand">Kate Clarke</span>
+              <span class="product-price">$68</span>
+            </div>
+            <div class="product-name">Half-Dip Mug — Onyx</div>
+            <button class="product-card-add">Add to Cart</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-card-img">
+            <img src="images/products/07-crystalline-glaze-dish/37906480_Unknown.jpg" alt="Crystalline Glaze Dish" loading="lazy">
+          </div>
+          <div class="product-card-info">
+            <div class="product-card-meta">
+              <span class="product-brand">Kate Clarke</span>
+              <span class="product-price">$145</span>
+            </div>
+            <div class="product-name">Crystalline Glaze Dish</div>
+            <button class="product-card-add">Add to Cart</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-card-img">
+            <img src="images/products/09-tall-white-bottle-vase/38537408_Unknown.jpg" alt="Tall Bottle Vase" loading="lazy">
+          </div>
+          <div class="product-card-info">
+            <div class="product-card-meta">
+              <span class="product-brand">Kate Clarke</span>
+              <span class="product-price">$195</span>
+            </div>
+            <div class="product-name">Tall Bottle Vase</div>
+            <button class="product-card-add">Add to Cart</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-card-img">
+            <img src="images/products/05-red-spiral-dish/37117664_Unknown.jpg" alt="Red Spiral Dish" loading="lazy">
+          </div>
+          <div class="product-card-info">
+            <div class="product-card-meta">
+              <span class="product-brand">Kate Clarke</span>
+              <span class="product-price">$95</span>
+            </div>
+            <div class="product-name">Red Spiral Dish</div>
+            <button class="product-card-add">Add to Cart</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-card-img">
+            <img src="images/products/03-pink-navy-ribbed-cup/36591968_Unknown.jpg" alt="Pink &amp; Navy Ribbed Cup" loading="lazy">
+          </div>
+          <div class="product-card-info">
+            <div class="product-card-meta">
+              <span class="product-brand">Kate Clarke</span>
+              <span class="product-price">$72</span>
+            </div>
+            <div class="product-name">Pink &amp; Navy Ribbed Cup</div>
+            <button class="product-card-add">Add to Cart</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-card-img">
+            <img src="images/products/02-speckled-colour-bowls/36328768_Unknown.jpg" alt="Speckled Colour Bowl" loading="lazy">
+          </div>
+          <div class="product-card-info">
+            <div class="product-card-meta">
+              <span class="product-brand">Kate Clarke</span>
+              <span class="product-price">$85</span>
+            </div>
+            <div class="product-name">Speckled Colour Bowl</div>
+            <button class="product-card-add">Add to Cart</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-card-img">
+            <img src="images/products/14-drip-glaze-cups/40378560_Unknown.jpg" alt="Drip Glaze Cup" loading="lazy">
+          </div>
+          <div class="product-card-info">
+            <div class="product-card-meta">
+              <span class="product-brand">Kate Clarke</span>
+              <span class="product-price">$78</span>
+            </div>
+            <div class="product-name">Drip Glaze Cup</div>
+            <button class="product-card-add">Add to Cart</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-card-img">
+            <img src="images/products/04-blue-marbled-ribbed-cup/36854864_Unknown.jpg" alt="Blue Marbled Cup" loading="lazy">
+          </div>
+          <div class="product-card-info">
+            <div class="product-card-meta">
+              <span class="product-brand">Kate Clarke</span>
+              <span class="product-price">$72</span>
+            </div>
+            <div class="product-name">Blue Marbled Cup</div>
+            <button class="product-card-add">Add to Cart</button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       EDITORIAL
+  ════════════════════════════════════════════════════════════════ -->
+  <section class="editorial" aria-label="Studio feature">
+    <div class="container">
+      <div class="editorial-inner">
+
+        <div class="editorial-left">
+          <div class="label-tag editorial-left-tag">The Studio</div>
+          <h2 class="display editorial-left-headline">
+            Made By<br><em>Hand</em><br>Always
+          </h2>
+          <p class="editorial-left-body">
+            Every piece that leaves the studio has been touched hundreds of times — wedged, centred, pulled, trimmed, bisqued, glazed, and fired. No shortcuts. No slip-casting. Just clay, hands, and time.
+          </p>
+          <a href="#process" class="btn-primary">See the Process</a>
+        </div>
+
+        <div class="editorial-right">
+          <div class="editorial-img-wrap">
+            <img src="images/products/13-rainbow-ribbed-cups/39853328_Unknown.jpg"
+                 alt="Rainbow collection of ribbed cups" loading="lazy">
+          </div>
+          <div class="editorial-float" aria-hidden="true">
+            <div class="editorial-float-icon">🏺</div>
+            <div>
+              <div class="editorial-float-main">From Earth to Table</div>
+              <div class="editorial-float-sub">Where It All Happens</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       PROCESS
+  ════════════════════════════════════════════════════════════════ -->
+  <section class="process" id="process" aria-label="The making process">
+    <div class="container">
+      <div class="process-header">
+        <div class="label-tag">How It's Made</div>
+        <h2 class="display">The Process</h2>
+      </div>
+      <div class="process-grid">
+
+        <div class="process-card">
+          <div class="process-num-well" aria-hidden="true"><span class="process-num">01</span></div>
+          <h3 class="process-title">Wedge &amp; Centre</h3>
+          <p class="process-body">Every piece begins with reclaimed or locally-sourced stoneware clay, hand-wedged to remove air bubbles and develop an even consistency before touching the wheel.</p>
+        </div>
+
+        <div class="process-card">
+          <div class="process-num-well" aria-hidden="true"><span class="process-num">02</span></div>
+          <h3 class="process-title">Throw &amp; Shape</h3>
+          <p class="process-body">On a kick wheel, each form is pulled up from a centered lump of clay. No two pieces are identical. Walls are pulled thin, rims are refined by feel — never by formula.</p>
+        </div>
+
+        <div class="process-card">
+          <div class="process-num-well" aria-hidden="true"><span class="process-num">03</span></div>
+          <h3 class="process-title">Glaze &amp; Fire</h3>
+          <p class="process-body">After bisque firing, each piece is dipped or brushed with handmixed glazes. The final cone 6 oxidation firing in an electric kiln reveals the finished character of every piece.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       COMMISSION
+  ════════════════════════════════════════════════════════════════ -->
+  <section class="commission" id="commissions" aria-label="Custom commissions">
+    <div class="container">
+      <div class="commission-inner">
+        <div class="commission-text">
+          <div class="label-tag">Limited Availability</div>
+          <h2 class="display commission-headline">Custom Commissions<br>Now Open</h2>
+          <p class="commission-body">From wedding registry sets to bespoke corporate gifts — get a one-of-a-kind piece made just for you. Only 6 commission slots available per quarter.</p>
+          <a href="#contact" class="btn-primary">Apply for a Commission</a>
+        </div>
+        <div class="commission-deco" aria-hidden="true">
+          <div class="commission-ring commission-ring-1"></div>
+          <div class="commission-ring commission-ring-2"></div>
+          <div class="commission-ring commission-ring-3"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       ABOUT
+  ════════════════════════════════════════════════════════════════ -->
+  <section class="about" id="about" aria-label="About Kate Clarke">
+    <div class="container">
+      <div class="about-inner">
+
+        <div class="about-img-outer">
+          <div class="about-img-frame">
+            <img src="images/studio/IMG_6672.jpg"
+                 alt="Kate Clarke at her market stall surrounded by her pottery" loading="lazy">
+          </div>
+          <div class="about-float-pill" aria-hidden="true">
+            <div class="about-float-dot"></div>
+            <span class="about-float-text">Open Studio — Vancouver</span>
+          </div>
+        </div>
+
+        <div class="about-content">
+          <div class="label-tag about-tag">The Maker</div>
+          <h2 class="display about-headline">Ten Years<br>At The Wheel</h2>
+          <div class="about-body">
+            <p>I started throwing pottery in 2014 in a shared Vancouver studio, immediately hooked on the meditative act of centering clay. Every piece I make is thrown on a kick wheel, trimmed by hand, bisque fired, then dipped in one of my 40+ house-mixed glazes before the final high-fire.</p>
+            <p>My work is deliberately functional. A mug should feel right in your hand. A bowl should want to be filled. A vase should hold whatever flowers you picked from your garden. I'm not making objects for shelves — I'm making tools for your daily life that happen to be beautiful.</p>
+          </div>
+          <a href="#contact" class="btn-secondary">Get In Touch</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       TESTIMONIALS
+  ════════════════════════════════════════════════════════════════ -->
+  <section class="testimonials" aria-label="Customer testimonials">
+    <div class="container">
+      <div class="testimonials-header">
+        <div class="label-tag">What People Say</div>
+        <h2 class="display">From the<br>Community</h2>
+      </div>
+      <div class="testimonials-grid">
+
+        <article class="testimonial-card">
+          <div class="testimonial-stars" aria-label="5 out of 5 stars">
+            <div class="testimonial-star">★</div><div class="testimonial-star">★</div>
+            <div class="testimonial-star">★</div><div class="testimonial-star">★</div>
+            <div class="testimonial-star">★</div>
+          </div>
+          <p class="testimonial-quote">"I commissioned a full dinner set for our wedding and it was the best decision we made. Every guest commented on the plates. Kate was an absolute dream to work with."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">MR</div>
+            <div>
+              <div class="testimonial-name">Maya &amp; Ryan</div>
+              <div class="testimonial-location">Vancouver, BC</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card">
+          <div class="testimonial-stars" aria-label="5 out of 5 stars">
+            <div class="testimonial-star">★</div><div class="testimonial-star">★</div>
+            <div class="testimonial-star">★</div><div class="testimonial-star">★</div>
+            <div class="testimonial-star">★</div>
+          </div>
+          <p class="testimonial-quote">"The mug I bought from Kate two years ago is still my favourite thing I own. The weight, the feel in your hand, the glaze — it's just perfect. I've bought four more since."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">JL</div>
+            <div>
+              <div class="testimonial-name">James L.</div>
+              <div class="testimonial-location">Seattle, WA</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card">
+          <div class="testimonial-stars" aria-label="5 out of 5 stars">
+            <div class="testimonial-star">★</div><div class="testimonial-star">★</div>
+            <div class="testimonial-star">★</div><div class="testimonial-star">★</div>
+            <div class="testimonial-star">★</div>
+          </div>
+          <p class="testimonial-quote">"Ordered a set of planters for our studio and they elevated the entire space. Incredibly well made, and Kate was so thoughtful about the glaze selection. Will order again."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">SA</div>
+            <div>
+              <div class="testimonial-name">Sofia A.</div>
+              <div class="testimonial-location">Portland, OR</div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       INSTAGRAM GRID
+  ════════════════════════════════════════════════════════════════ -->
+  <section class="insta-section" aria-label="Instagram feed">
+    <div class="container">
+      <div class="insta-header">
+        <div>
+          <div class="label-tag">Follow Along</div>
+          <h2 class="display">From The<br>Studio</h2>
+        </div>
+        <a href="https://www.instagram.com/kateclarkepottery/" target="_blank" rel="noopener" class="insta-handle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          @kateclarkepottery
+        </a>
+      </div>
+
+      <div class="insta-grid">
+        <a href="https://www.instagram.com/kateclarkepottery/" target="_blank" rel="noopener" class="insta-tile">
+          <img src="images/products/01-sculptural-green-vessel/35801776_Unknown.jpg" alt="Sculptural green vessel" loading="lazy">
+          <div class="insta-overlay"><span class="insta-overlay-text">Sculptural vessel, celadon glaze — just out of the kiln</span></div>
+        </a>
+        <a href="https://www.instagram.com/kateclarkepottery/" target="_blank" rel="noopener" class="insta-tile">
+          <img src="images/products/06-perforated-speckled-bowl/37381152_Unknown.jpg" alt="Perforated speckled bowl" loading="lazy">
+          <div class="insta-overlay"><span class="insta-overlay-text">Perforated speckle bowl — the shadows it casts ✨</span></div>
+        </a>
+        <a href="https://www.instagram.com/kateclarkepottery/" target="_blank" rel="noopener" class="insta-tile">
+          <img src="images/products/08-red-navy-cylinder-cup/38170208_Unknown.jpg" alt="Red and navy cylinder cup" loading="lazy">
+          <div class="insta-overlay"><span class="insta-overlay-text">Red ox glaze over navy — this combo never gets old</span></div>
+        </a>
+        <a href="https://www.instagram.com/kateclarkepottery/" target="_blank" rel="noopener" class="insta-tile">
+          <img src="images/products/10-blue-stripe-cylinder-cup/39063568_Unknown.jpg" alt="Blue stripe cylinder cup" loading="lazy">
+          <div class="insta-overlay"><span class="insta-overlay-text">Blue brushstroke cup — wheel thrown, hand decorated</span></div>
+        </a>
+        <a href="https://www.instagram.com/kateclarkepottery/" target="_blank" rel="noopener" class="insta-tile">
+          <img src="images/products/13-rainbow-ribbed-cups/39853696_Unknown.jpg" alt="Rainbow ribbed cups" loading="lazy">
+          <div class="insta-overlay"><span class="insta-overlay-text">New batch of ribbed cups — every colour of the rainbow</span></div>
+        </a>
+        <a href="https://www.instagram.com/kateclarkepottery/" target="_blank" rel="noopener" class="insta-tile">
+          <img src="images/studio/IMG_6672.jpg" alt="Kate at the market" loading="lazy">
+          <div class="insta-overlay"><span class="insta-overlay-text">Market day — come find me every Saturday at the studio</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       NEWSLETTER
+  ════════════════════════════════════════════════════════════════ -->
+  <section class="newsletter" id="contact" aria-label="Newsletter signup">
+    <div class="container">
+      <div class="newsletter-inner">
+        <div class="newsletter-text">
+          <div class="label-tag">Stay In The Loop</div>
+          <h2 class="display">New Pieces.<br>First Look.</h2>
+          <p class="newsletter-sub">Drop updates, process notes, and first access to new releases — straight to your inbox. No spam, ever.</p>
+        </div>
+        <form class="newsletter-form" onsubmit="return false;" aria-label="Email signup">
+          <label for="nl-email" class="sr-only">Your email address</label>
+          <input type="email" id="nl-email" class="newsletter-input"
+                 placeholder="Your email address" autocomplete="email" required>
+          <button type="submit" class="btn-primary">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════════════════════════ -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-top">
+
+          <div>
+            <div class="footer-logo">
+              <img src="images/kc-logo.png" alt="Kate Clarke Pottery">
+            </div>
+            <p class="footer-tagline">Handcrafted ceramics from a studio in Vancouver. Functional art made to be used, loved, and passed on.</p>
+          </div>
+
+          <div>
+            <div class="footer-col-label">Shop</div>
+            <ul class="footer-links-list">
+              <li><a href="#">New Arrivals</a></li>
+              <li><a href="#">Mugs &amp; Cups</a></li>
+              <li><a href="#">Bowls &amp; Plates</a></li>
+              <li><a href="#">Vases</a></li>
+              <li><a href="#">Planters</a></li>
+              <li><a href="#">Gift Sets</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="footer-col-label">Studio</div>
+            <ul class="footer-links-list">
+              <li><a href="#">About Kate</a></li>
+              <li><a href="#">The Process</a></li>
+              <li><a href="#">Commissions</a></li>
+              <li><a href="#">Workshops</a></li>
+              <li><a href="#">Press</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="footer-col-label">Help</div>
+            <ul class="footer-links-list">
+              <li><a href="#">Shipping &amp; Returns</a></li>
+              <li><a href="#">Care Instructions</a></li>
+              <li><a href="#">FAQ</a></li>
+              <li><a href="#">Contact</a></li>
+              <li><a href="#">Wholesale</a></li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div class="footer-bottom">
+          <p class="footer-copy">© 2025 Kate Clarke Pottery. All Rights Reserved. Handmade in Vancouver, BC, Canada.</p>
+          <div class="footer-legal">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Use</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ══════════════════════════════════════════════════════════════════════
+    // MOBILE NAV
+    // ══════════════════════════════════════════════════════════════════════
+    const hamburger  = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = !mobileMenu.hidden;
+      mobileMenu.hidden = isOpen;
+      mobileMenu.style.display = isOpen ? '' : 'flex';
+      hamburger.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        mobileMenu.hidden = true;
+        mobileMenu.style.display = '';
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // ══════════════════════════════════════════════════════════════════════
+    // HERO SPINNER — drag/flick to spin, mouse-follow hint on load
+    // ══════════════════════════════════════════════════════════════════════
+    (function () {
+      const el = document.getElementById('hero-spinner');
+      if (!el) return;
+
+      let rotation  = 0;      // current angle in degrees
+      let velocity  = 0;      // deg/frame — momentum
+      let dragging  = false;
+      let lastAngle = 0;
+      let lastTime  = 0;
+      let hasInteracted = false;
+      let rafId = null;
+
+      // Convert pointer position to angle relative to element centre
+      function pointerAngle(e) {
+        const r   = el.getBoundingClientRect();
+        const cx  = r.left + r.width  / 2;
+        const cy  = r.top  + r.height / 2;
+        const px  = (e.touches ? e.touches[0].clientX : e.clientX) - cx;
+        const py  = (e.touches ? e.touches[0].clientY : e.clientY) - cy;
+        return Math.atan2(py, px) * (180 / Math.PI);
+      }
+
+      function applyRotation() {
+        el.style.transform = `rotate(${rotation}deg)`;
+      }
+
+      // Momentum loop
+      function momentum() {
+        if (!dragging) {
+          velocity *= 0.94;           // friction
+          rotation += velocity;
+          applyRotation();
+          if (Math.abs(velocity) > 0.05) {
+            rafId = requestAnimationFrame(momentum);
+          }
+        }
+      }
+
+      function startDrag(e) {
+        e.preventDefault();
+        dragging = true;
+        velocity = 0;
+        cancelAnimationFrame(rafId);
+        lastAngle = pointerAngle(e);
+        lastTime  = performance.now();
+
+        // Stop mouse-follow tracking on first interaction
+        if (!hasInteracted) {
+          hasInteracted = true;
+          window.removeEventListener('mousemove', mouseFollow);
+        }
+      }
+
+      function moveDrag(e) {
+        if (!dragging) return;
+        e.preventDefault();
+        const now   = performance.now();
+        const angle = pointerAngle(e);
+        let   delta = angle - lastAngle;
+
+        // Wrap delta to [-180, 180] to avoid jumps when crossing ±180
+        if (delta >  180) delta -= 360;
+        if (delta < -180) delta += 360;
+
+        // Measure angular velocity (deg/ms → scale up for deg/frame @60fps)
+        const dt = now - lastTime || 16;
+        velocity = delta / dt * 16;
+
+        rotation += delta;
+        lastAngle = angle;
+        lastTime  = now;
+        applyRotation();
+      }
+
+      function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        rafId = requestAnimationFrame(momentum);
+      }
+
+      // Mouse events
+      el.addEventListener('mousedown',  startDrag, { passive: false });
+      window.addEventListener('mousemove', function(e) {
+        if (dragging) moveDrag(e);
+      });
+      window.addEventListener('mouseup', endDrag);
+
+      // Touch events
+      el.addEventListener('touchstart', startDrag, { passive: false });
+      el.addEventListener('touchmove',  moveDrag,  { passive: false });
+      el.addEventListener('touchend',   endDrag);
+
+      // ── Mouse-follow hint: gently tracks cursor angle before first interaction ──
+      // Gives a slow, soft rotation toward the mouse to invite dragging
+      let followTarget = 0;
+      let followCurrent = 0;
+
+      function mouseFollow(e) {
+        if (hasInteracted) return;
+        const r  = el.getBoundingClientRect();
+        const cx = r.left + r.width  / 2;
+        const cy = r.top  + r.height / 2;
+        const dx = e.clientX - cx;
+        const dy = e.clientY - cy;
+        // Map cursor X offset to a gentle ±30° rotation hint
+        followTarget = (dx / window.innerWidth) * 60;
+      }
+      window.addEventListener('mousemove', mouseFollow);
+
+      // Gentle lerp loop for the pre-interaction follow effect
+      function followLoop() {
+        if (!hasInteracted) {
+          followCurrent += (followTarget - followCurrent) * 0.04;
+          rotation = followCurrent;
+          applyRotation();
+        }
+        requestAnimationFrame(followLoop);
+      }
+      followLoop();
+
+    })();
+
+    // ══════════════════════════════════════════════════════════════════════
+    // GOOEY BACKGROUND — mouse-follow interactive blob
+    // ══════════════════════════════════════════════════════════════════════
+    (function () {
+      const interactive = document.getElementById('goo-interactive');
+      if (!interactive) return;
+
+      let curX = window.innerWidth  / 2;
+      let curY = window.innerHeight / 2;
+      let tgX  = curX;
+      let tgY  = curY;
+
+      window.addEventListener('mousemove', e => {
+        tgX = e.clientX;
+        tgY = e.clientY;
+      });
+
+      function animateBlob() {
+        curX += (tgX - curX) / 5;
+        curY += (tgY - curY) / 5;
+        interactive.style.transform =
+          `translate(${Math.round(curX)}px, ${Math.round(curY)}px)`;
+        requestAnimationFrame(animateBlob);
+      }
+      animateBlob();
+    })();
+
+    // ══════════════════════════════════════════════════════════════════════
+    // PARALLAX DUST / FLECK PARTICLES  (box-shadow technique)
+    // Translated from ParallaxStarsBackground — adapted for pottery studio:
+    //   • Earthy tones instead of white
+    //   • Downward drift (settling dust) instead of upward (space)
+    //   • Three layers: fine dust (65s), grit (120s), coarse flecks (180s)
+    //   • Each layer has a duplicate child at top:-2000px for seamless loop
+    // ══════════════════════════════════════════════════════════════════════
+    (function () {
+
+      // Earthy, studio-appropriate particle colours
+      // Using rgba so we can vary opacity per particle
+      const PALETTE = [
+        '#FFFFFF',  // pure white
+        '#FAF8F5',  // warm white
+        '#F5F0E8',  // cream
+        '#EDE6D6',  // light beige
+        '#E8DFD0',  // warm beige
+        '#DDD5C5',  // sand beige
+        '#F0EBE3',  // off-white
+        '#FBF9F6',  // near-white
+        '#E6E0D8',  // grey-beige
+        '#F2EDE6',  // parchment
+      ];
+
+      // Generate `n` random box-shadow values spread across a 2000×2000px field
+      // Each shadow = one particle dot at (x,y) with a chosen colour
+      function buildShadows(n) {
+        let shadows = [];
+        for (let i = 0; i < n; i++) {
+          const x   = Math.floor(Math.random() * 2000);
+          const y   = Math.floor(Math.random() * 2000);
+          const col = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+          shadows.push(`${x}px ${y}px ${col}`);
+        }
+        return shadows.join(', ');
+      }
+
+      // Build shadows once per layer
+      const shadowsSmall  = buildShadows(2500);  // fine dust
+      const shadowsMedium = buildShadows(800);   // medium grit
+      const shadowsLarge  = buildShadows(350);   // coarse flecks
+
+      // Apply shadows + animation to each layer div + its repeat child
+      function applyLayer(id, shadows, durationSeconds, opacity) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const repeat = el.querySelector('.dust-layer-repeat');
+
+        // box-shadow on both the element and its duplicate
+        el.style.boxShadow     = shadows;
+        el.style.opacity       = opacity;
+        if (repeat) repeat.style.boxShadow = shadows;
+
+        // CSS animation: downward drift
+        el.style.animation =
+          `dustDrift ${durationSeconds}s linear infinite`;
+      }
+
+      applyLayer('dust-s', shadowsSmall,  65,  0.30);   // fine — slow, subtle
+      applyLayer('dust-m', shadowsMedium, 120, 0.45);   // grit — medium
+      applyLayer('dust-l', shadowsLarge,  180, 0.60);   // flecks — fast, visible
+
+    })();
+
+    // ══════════════════════════════════════════════════════════════════════
+    // DOMINANT COLOUR → per-image shadow on hover
+    // ══════════════════════════════════════════════════════════════════════
+    (function () {
+      const cv  = document.createElement('canvas');
+      const ctx = cv.getContext('2d');
+      cv.width  = 16;
+      cv.height = 16;
+
+      function hsl(r, g, b) {
+        r /= 255; g /= 255; b /= 255;
+        const mx = Math.max(r,g,b), mn = Math.min(r,g,b);
+        let h, s, l = (mx+mn)/2;
+        if (mx===mn) { h=s=0; }
+        else {
+          const d = mx-mn;
+          s = l > 0.5 ? d/(2-mx-mn) : d/(mx+mn);
+          switch(mx){
+            case r: h=((g-b)/d+(g<b?6:0))/6; break;
+            case g: h=((b-r)/d+2)/6; break;
+            default: h=((r-g)/d+4)/6;
+          }
+        }
+        return [h*360, s, l];
+      }
+
+      function dominant(img) {
+        try {
+          ctx.drawImage(img, 0, 0, 16, 16);
+          const d = ctx.getImageData(0,0,16,16).data;
+          let best=null, bScore=-1;
+          for (let i=0; i<d.length; i+=4) {
+            if (d[i+3]<128) continue;
+            const [h,s,l] = hsl(d[i],d[i+1],d[i+2]);
+            if (l<0.12||l>0.88) continue;
+            const score = s*(1-Math.abs(l-0.5)*1.5);
+            if (score>bScore) { bScore=score; best={r:d[i],g:d[i+1],b:d[i+2]}; }
+          }
+          if (!best) return null;
+          const [h,s,l] = hsl(best.r,best.g,best.b);
+          const bs=Math.min(1,s*1.3), bl=Math.max(0.35,Math.min(0.6,l));
+          return `hsla(${Math.round(h)},${Math.round(bs*100)}%,${Math.round(bl*100)}%,`;
+        } catch(e) { return null; }
+      }
+
+      function wire(img, el) {
+        if (!el) return;
+        const run = () => {
+          const base = dominant(img);
+          if (!base) return;
+          el._dominantBase = base;
+        };
+        if (img.complete && img.naturalWidth) run();
+        else img.addEventListener('load', run, {once:true});
+      }
+
+      // Product cards
+      document.querySelectorAll('.product-card').forEach(card => {
+        wire(card.querySelector('img'), card);
+        card.addEventListener('mouseenter', () => {
+          if (card._dominantBase) {
+            card.style.boxShadow =
+              `12px 12px 24px ${card._dominantBase}0.45), -12px -12px 20px rgba(255,255,255,0.6)`;
+          }
+        });
+        card.addEventListener('mouseleave', () => { card.style.boxShadow = ''; });
+      });
+
+      // Instagram tiles
+      document.querySelectorAll('.insta-tile').forEach(tile => {
+        wire(tile.querySelector('img'), tile);
+        tile.addEventListener('mouseenter', () => {
+          if (tile._dominantBase) {
+            tile.style.boxShadow =
+              `8px 8px 18px ${tile._dominantBase}0.4), -8px -8px 14px rgba(255,255,255,0.55)`;
+          }
+        });
+        tile.addEventListener('mouseleave', () => { tile.style.boxShadow = ''; });
+      });
+
+      // Hero card
+      const heroCard = document.querySelector('.hero-img-card');
+      if (heroCard) wire(heroCard.querySelector('img'), heroCard);
+    })();
+  </script>
+
+</body>
+</html>

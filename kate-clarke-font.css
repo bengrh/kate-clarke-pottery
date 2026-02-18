@@ -1,0 +1,12 @@
+@font-face {
+  font-family: 'Kate Clarke';
+  src: url('kate-clarke.woff2') format('woff2'),
+       url('kate-clarke.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* Usage: */
+.kate-clarke-title {
+  font-family: 'Kate Clarke', serif;
+}

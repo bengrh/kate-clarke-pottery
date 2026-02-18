@@ -1,0 +1,20 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+*.code-workspace
+
+# Build / font scripts (dev only)
+*.ps1
+*.py
+*.psd
+strokes.json
+
+# Misc unorganised images (not used by site)
+images/misc/
+
+# Temp
+*.tmp
+*.log
