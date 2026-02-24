@@ -14,17 +14,17 @@
        DESIGN TOKENS
     ═══════════════════════════════════════════════════════════════ */
     :root {
-      --bg:            #1A1AFF;          /* electric cobalt blue  */
-      --bg-card:       #1010DD;          /* slightly deeper blue for cards */
+      --bg:            #CC2200;          /* deep red-orange       */
+      --bg-card:       #B01E00;          /* slightly deeper red   */
       --fg:            #FFFFFF;          /* white text */
       --muted:         rgba(255,255,255,0.65);
-      --accent:        #FFEE00;          /* electric yellow */
-      --accent-light:  #FFF176;
-      --accent-teal:   #FF3FD4;          /* hot magenta */
-      --accent-red:    #FF3F3F;          /* vivid red */
+      --accent:        #7B2FFF;          /* vivid purple          */
+      --accent-light:  #A066FF;
+      --accent-teal:   #3D6BFF;          /* electric blue         */
+      --accent-red:    #FF8800;          /* bright orange         */
 
-      --sl: rgba(255, 255, 255, 0.12);   /* shadow light  */
-      --sd: rgba(0, 0, 100, 0.55);       /* shadow dark   */
+      --sl: rgba(255, 120, 60, 0.18);    /* shadow light  */
+      --sd: rgba(60, 0, 0, 0.60);        /* shadow dark   */
 
       --s-out:    9px 9px 20px var(--sd), -6px -6px 14px var(--sl);
       --s-out-lg: 14px 14px 28px var(--sd), -8px -8px 18px var(--sl);
@@ -146,7 +146,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: #0E0ECC;
+      background: #A01A00;
       border-bottom: 3px solid #000;
       box-shadow: 0 4px 0 #000;
     }
@@ -180,14 +180,14 @@
     .nav-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
     .nav-cta {
-      color: var(--accent) !important;
+      color: var(--accent-light) !important;
       font-weight: 700 !important;
-      background: rgba(255,238,0,0.12) !important;
+      background: rgba(123,47,255,0.18) !important;
       border: 2px solid var(--accent) !important;
       border-radius: var(--r-base) !important;
       transition: transform var(--t), background var(--t) !important;
     }
-    .nav-cta:hover  { transform: translateY(-1px); background: rgba(255,238,0,0.22) !important; }
+    .nav-cta:hover  { transform: translateY(-1px); background: rgba(123,47,255,0.30) !important; }
     .nav-cta:active { transform: translateY(0.5px); }
 
     .nav-hamburger {
@@ -208,7 +208,7 @@
       flex-direction: column;
       gap: 4px;
       padding: 12px 20px 20px;
-      background: #0E0ECC;
+      background: #A01A00;
       border-top: 2px solid rgba(255,255,255,0.15);
       box-shadow: 0 4px 0 #000;
     }
@@ -340,8 +340,8 @@
       flex: 1;
       transition: background var(--t), transform var(--t), border-color var(--t);
     }
-    .hero-stat:hover { background: rgba(255,238,0,0.12); border-color: var(--accent); transform: translateY(-2px); }
-    .hero-stat-num { font-family: var(--font-d); font-size: 24px; font-weight: 400; color: var(--accent); line-height: 1.1; }
+    .hero-stat:hover { background: rgba(123,47,255,0.18); border-color: var(--accent); transform: translateY(-2px); }
+    .hero-stat-num { font-family: var(--font-d); font-size: 24px; font-weight: 400; color: #FFB347; line-height: 1.1; }
     .hero-stat-label { font-size: 11px; color: rgba(255,255,255,0.7); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 3px; }
 
     /* Hero visual — spinner */
@@ -354,8 +354,8 @@
       top: 50%; left: 50%;
       transform: translate(-50%, -50%);
     }
-    .hero-orbit-1 { width: 480px; height: 480px; border: 2px solid rgba(255,238,0,0.2); z-index: 0; }
-    .hero-orbit-2 { width: 580px; height: 580px; border: 2px solid rgba(255,63,212,0.15); z-index: -1; }
+    .hero-orbit-1 { width: 480px; height: 480px; border: 2px solid rgba(123,47,255,0.3); z-index: 0; }
+    .hero-orbit-2 { width: 580px; height: 580px; border: 2px solid rgba(61,107,255,0.2); z-index: -1; }
 
     /* Static shell — holds shadow + pulse ring, never rotates */
     .hero-spinner-wrap {
@@ -364,7 +364,7 @@
       width: 380px;
       height: 380px;
       border-radius: 50%;
-      box-shadow: 0 0 0 6px var(--accent), 0 0 60px rgba(255,238,0,0.4), var(--s-out-lg);
+      box-shadow: 0 0 0 6px var(--accent), 0 0 60px rgba(123,47,255,0.5), var(--s-out-lg);
       flex-shrink: 0;
     }
 
@@ -374,7 +374,7 @@
       position: absolute;
       inset: -8px;
       border-radius: 50%;
-      border: 3px solid rgba(255,63,212,0.6);
+      border: 3px solid rgba(123,47,255,0.7);
       animation: spinnerHint 2.2s cubic-bezier(0.4,0,0.6,1) 0.6s 3;
       pointer-events: none;
     }
@@ -421,8 +421,8 @@
     .marquee-section {
       overflow: hidden;
       background: #000;
-      border-top: 3px solid var(--accent);
-      border-bottom: 3px solid var(--accent);
+      border-top: 3px solid var(--accent-red);
+      border-bottom: 3px solid var(--accent-red);
       padding: 14px 0;
       margin: 56px 0;
     }
@@ -441,16 +441,16 @@
       object-fit: cover;
       flex-shrink: 0;
       border: 2px solid transparent;
-      box-shadow: 3px 3px 0 #FFEE00;
+      box-shadow: 3px 3px 0 var(--accent);
       transition: transform 300ms ease, box-shadow 300ms ease, border-color 300ms ease;
       display: block;
     }
     .marquee-img:hover {
       transform: scale(1.1) translateY(-3px);
       border-color: var(--accent-teal);
-      box-shadow: 5px 5px 0 #FF3FD4;
+      box-shadow: 5px 5px 0 var(--accent-teal);
     }
-    .marquee-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+    .marquee-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-red); flex-shrink: 0; }
 
     /* ═══════════════════════════════════════════════════════════════
        COLLECTION
@@ -467,7 +467,7 @@
     .section-link {
       font-size: 13px;
       font-weight: 700;
-      color: #1A1AFF;
+      color: #fff;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       padding: 10px 22px;
@@ -487,7 +487,7 @@
       gap: 28px;
     }
     .product-card {
-      background: #0E0ECC;
+      background: #8A1500;
       border-radius: var(--r-card);
       border: 2px solid rgba(255,255,255,0.15);
       box-shadow: 6px 6px 0 #000;
@@ -501,7 +501,7 @@
     .product-card-img {
       aspect-ratio: 3/4;
       overflow: hidden;
-      background: #0808AA;
+      background: #6A0F00;
       border-radius: var(--r-card) var(--r-card) 0 0;
     }
     .product-card-img img {
@@ -524,7 +524,7 @@
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.08em;
-      color: #1A1AFF;
+      color: #fff;
       text-transform: uppercase;
       box-shadow: 3px 3px 0 #000;
       transition: transform var(--t), box-shadow var(--t);
@@ -543,8 +543,8 @@
     .editorial-inner {
       background: #000;
       border-radius: var(--r-card);
-      border: 3px solid var(--accent);
-      box-shadow: 10px 10px 0 var(--accent);
+      border: 3px solid var(--accent-teal);
+      box-shadow: 10px 10px 0 var(--accent-teal);
       padding: 64px;
       display: grid;
       grid-template-columns: 1fr 1.3fr;
@@ -574,7 +574,7 @@
     .editorial-float {
       position: absolute;
       bottom: -24px; right: -20px;
-      background: var(--accent);
+      background: var(--accent-teal);
       border-radius: var(--r-base);
       border: 2px solid #000;
       box-shadow: 5px 5px 0 #000;
@@ -591,8 +591,8 @@
       display: flex; align-items: center; justify-content: center;
       font-size: 20px; flex-shrink: 0;
     }
-    .editorial-float-main { font-family: var(--font-d); font-size: 13px; font-weight: 400; color: #000; }
-    .editorial-float-sub  { font-size: 11px; color: rgba(0,0,0,0.65); margin-top: 2px; }
+    .editorial-float-main { font-family: var(--font-d); font-size: 13px; font-weight: 400; color: #fff; }
+    .editorial-float-sub  { font-size: 11px; color: rgba(255,255,255,0.7); margin-top: 2px; }
 
     @media (max-width: 1024px) {
       .editorial-inner { grid-template-columns: 1fr; padding: 40px; gap: 40px; }
@@ -608,7 +608,7 @@
     .process-header .display { font-size: clamp(36px, 4vw, 52px); margin-top: 12px; }
     .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
     .process-card {
-      background: #0E0ECC;
+      background: #8A1500;
       border-radius: var(--r-card);
       border: 2px solid rgba(255,255,255,0.2);
       box-shadow: 6px 6px 0 #000;
@@ -625,7 +625,7 @@
       margin-bottom: 28px;
       box-shadow: 3px 3px 0 #000;
     }
-    .process-num   { font-family: var(--font-d); font-size: 22px; font-weight: 400; color: #1A1AFF; }
+    .process-num   { font-family: var(--font-d); font-size: 22px; font-weight: 400; color: #fff; }
     .process-title { font-family: var(--font-d); font-size: 22px; font-weight: 400; color: #fff; margin-bottom: 14px; }
     .process-body  { font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.75; }
 
@@ -636,7 +636,7 @@
     ═══════════════════════════════════════════════════════════════ */
     .commission { padding: 80px 0; }
     .commission-inner {
-      background: #FF3FD4;
+      background: #FF6600;
       border-radius: var(--r-card);
       border: 3px solid #000;
       box-shadow: 10px 10px 0 #000;
@@ -678,7 +678,7 @@
     .about-img-outer { position: relative; }
     .about-img-frame {
       border-radius: var(--r-card);
-      border: 3px solid var(--accent);
+      border: 3px solid var(--accent-teal);
       box-shadow: 8px 8px 0 var(--accent);
       overflow: hidden;
       transition: transform var(--t), box-shadow var(--t);
@@ -701,8 +701,8 @@
       display: flex; align-items: center; gap: 10px;
       animation: float 5s ease-in-out infinite 0.5s;
     }
-    .about-float-dot { width: 10px; height: 10px; border-radius: 50%; background: #1A1AFF; box-shadow: 0 0 8px #1A1AFF; }
-    .about-float-text { font-size: 12px; font-weight: 700; color: #000; letter-spacing: 0.05em; }
+    .about-float-dot { width: 10px; height: 10px; border-radius: 50%; background: #FF6600; box-shadow: 0 0 8px #FF6600; }
+    .about-float-text { font-size: 12px; font-weight: 700; color: #fff; letter-spacing: 0.05em; }
 
     .about-tag { margin-bottom: 16px; }
     .about-headline { font-size: clamp(36px, 4vw, 52px); margin-bottom: 24px; }
@@ -723,7 +723,7 @@
     .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
 
     .testimonial-card {
-      background: #0E0ECC;
+      background: #8A1500;
       border-radius: var(--r-card);
       border: 2px solid rgba(255,255,255,0.18);
       box-shadow: 6px 6px 0 #000;
@@ -735,17 +735,17 @@
     .testimonial-stars { display: flex; gap: 5px; margin-bottom: 20px; }
     .testimonial-star {
       width: 22px; height: 22px;
-      background: var(--accent);
+      background: var(--accent-red);
       border-radius: 4px;
       display: flex; align-items: center; justify-content: center;
-      font-size: 11px; color: #000;
+      font-size: 11px; color: #fff;
     }
     .testimonial-quote { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.8; font-style: italic; margin-bottom: 28px; }
     .testimonial-author { display: flex; align-items: center; gap: 14px; }
     .testimonial-avatar {
       width: 44px; height: 44px;
       border-radius: var(--r-inner);
-      background: var(--accent-teal);
+      background: var(--accent);
       border: 2px solid #000;
       display: flex; align-items: center; justify-content: center;
       font-family: var(--font-d); font-size: 13px; font-weight: 400; color: #fff;
@@ -769,7 +769,7 @@
       box-shadow: 4px 4px 0 #000;
       border-radius: var(--r-base);
       padding: 10px 20px;
-      font-size: 13px; font-weight: 700; letter-spacing: 0.05em; color: #000;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.05em; color: #fff;
       transition: transform var(--t), box-shadow var(--t);
       flex-shrink: 0;
     }
@@ -786,19 +786,19 @@
       cursor: pointer;
       transition: transform var(--t), box-shadow var(--t), border-color var(--t);
     }
-    .insta-tile:hover { transform: translateY(-4px) scale(1.02); box-shadow: 7px 7px 0 #000; border-color: var(--accent); }
+    .insta-tile:hover { transform: translateY(-4px) scale(1.02); box-shadow: 7px 7px 0 #000; border-color: var(--accent-teal); }
     .insta-tile img {
       width: 100%; height: 100%; object-fit: cover;
       transition: transform 500ms cubic-bezier(.25,.46,.45,.94);
     }
     .insta-tile:hover img { transform: scale(1.1); }
-    /* Commission section — override btn colours on magenta bg */
+    /* Commission section — override btn colours on orange bg */
     .commission-inner .btn-primary {
-      background: #000;
-      color: var(--accent);
-      box-shadow: 6px 6px 0 rgba(0,0,0,0.5);
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 6px 6px 0 rgba(0,0,0,0.4);
     }
-    .commission-inner .btn-primary:hover { box-shadow: 9px 9px 0 rgba(0,0,0,0.5); }
+    .commission-inner .btn-primary:hover { box-shadow: 9px 9px 0 rgba(0,0,0,0.4); }
 
     .insta-overlay {
       position: absolute; inset: 0;
@@ -827,9 +827,9 @@
       padding: 64px;
       display: flex; align-items: center; justify-content: space-between; gap: 48px;
     }
-    .newsletter-text .display { font-size: clamp(28px, 3vw, 42px); margin-top: 12px; color: #000; }
-    .newsletter-text .label-tag { color: #1A1AFF !important; }
-    .newsletter-sub { font-size: 14px; color: rgba(0,0,0,0.7); margin-top: 12px; line-height: 1.7; max-width: 380px; }
+    .newsletter-text .display { font-size: clamp(28px, 3vw, 42px); margin-top: 12px; color: #fff; }
+    .newsletter-text .label-tag { color: rgba(255,255,255,0.85) !important; }
+    .newsletter-sub { font-size: 14px; color: rgba(255,255,255,0.8); margin-top: 12px; line-height: 1.7; max-width: 380px; }
     .newsletter-form { display: flex; gap: 12px; align-items: center; flex-shrink: 0; }
     .newsletter-input {
       background: #fff;
@@ -907,7 +907,7 @@
       z-index: -2;
       overflow: hidden;
       pointer-events: none;
-      background: #1A1AFF;
+      background: #CC2200;
     }
     /* Hidden SVG hosts the goo filter */
     #goo-bg svg {
@@ -930,82 +930,87 @@
       mix-blend-mode: screen;
     }
 
-    /* Electric magenta blob */
+    /* Deep crimson pulse */
     .goo-b1 {
       width: 120%; height: 120%;
       top: calc(50% - 60%); left: calc(50% - 60%);
-      background: radial-gradient(circle at center, rgba(255,63,212,0.65) 0, rgba(255,63,212,0) 60%) no-repeat;
+      background: radial-gradient(circle at center, rgba(200,20,0,0.80) 0, rgba(200,20,0,0) 60%) no-repeat;
       transform-origin: center center;
       animation: blobVertical 28s ease infinite;
+      mix-blend-mode: multiply;
     }
-    /* Hot yellow-green */
+    /* Bright orange */
     .goo-b2 {
       width: 120%; height: 120%;
       top: calc(50% - 60%); left: calc(50% - 60%);
-      background: radial-gradient(circle at center, rgba(255,238,0,0.50) 0, rgba(255,238,0,0) 60%) no-repeat;
+      background: radial-gradient(circle at center, rgba(255,110,0,0.70) 0, rgba(255,110,0,0) 60%) no-repeat;
       transform-origin: calc(50% - 360px);
       animation: blobCircle 22s reverse infinite;
+      mix-blend-mode: screen;
     }
-    /* Cyan / electric teal */
+    /* Golden yellow */
     .goo-b3 {
       width: 120%; height: 120%;
       top: calc(50% - 60% + 180px); left: calc(50% - 60% - 420px);
-      background: radial-gradient(circle at center, rgba(0,255,220,0.45) 0, rgba(0,255,220,0) 60%) no-repeat;
+      background: radial-gradient(circle at center, rgba(255,200,0,0.60) 0, rgba(255,200,0,0) 60%) no-repeat;
       transform-origin: calc(50% + 360px);
       animation: blobCircle 38s linear infinite;
+      mix-blend-mode: screen;
     }
-    /* Vivid red-orange */
+    /* Warm amber */
     .goo-b4 {
       width: 120%; height: 120%;
       top: calc(50% - 60%); left: calc(50% - 60%);
-      background: radial-gradient(circle at center, rgba(255,60,30,0.42) 0, rgba(255,60,30,0) 60%) no-repeat;
+      background: radial-gradient(circle at center, rgba(255,160,0,0.55) 0, rgba(255,160,0,0) 60%) no-repeat;
       transform-origin: calc(50% - 180px);
       animation: blobHorizontal 36s ease infinite;
-      opacity: 0.80;
+      mix-blend-mode: screen;
+      opacity: 0.85;
     }
-    /* Deep purple — wider sweep */
+    /* Dark red — wide base */
     .goo-b5 {
       width: 200%; height: 200%;
       top: calc(50% - 100%); left: calc(50% - 100%);
-      background: radial-gradient(circle at center, rgba(150,0,255,0.38) 0, rgba(150,0,255,0) 60%) no-repeat;
+      background: radial-gradient(circle at center, rgba(160,10,0,0.55) 0, rgba(160,10,0,0) 60%) no-repeat;
       transform-origin: calc(50% - 700px) calc(50% + 180px);
       animation: blobCircle 24s ease infinite;
+      mix-blend-mode: multiply;
     }
-    /* Lime green */
+    /* Lemon yellow */
     .goo-b6 {
       width: 110%; height: 110%;
       top: calc(50% - 55% - 100px); left: calc(50% - 55% + 200px);
-      background: radial-gradient(circle at center, rgba(100,255,50,0.42) 0, rgba(100,255,50,0) 60%) no-repeat;
+      background: radial-gradient(circle at center, rgba(255,230,30,0.55) 0, rgba(255,230,30,0) 60%) no-repeat;
       transform-origin: calc(50% + 280px) calc(50% - 120px);
       animation: blobCircle 32s ease infinite;
       mix-blend-mode: screen;
     }
-    /* Hot pink / fuchsia */
+    /* Coral / tomato red */
     .goo-b7 {
       width: 110%; height: 110%;
       top: calc(50% - 55% + 120px); left: calc(50% - 55% - 160px);
-      background: radial-gradient(circle at center, rgba(255,0,128,0.48) 0, rgba(255,0,128,0) 60%) no-repeat;
+      background: radial-gradient(circle at center, rgba(255,80,30,0.58) 0, rgba(255,80,30,0) 60%) no-repeat;
       transform-origin: calc(50% - 240px) calc(50% + 200px);
       animation: blobHorizontal 44s ease infinite reverse;
       mix-blend-mode: screen;
     }
-    /* Electric orange */
+    /* Burnt sienna */
     .goo-b8 {
       width: 100%; height: 100%;
       top: calc(50% - 50% + 60px); left: calc(50% - 50% + 100px);
-      background: radial-gradient(circle at center, rgba(255,140,0,0.50) 0, rgba(255,140,0,0) 60%) no-repeat;
+      background: radial-gradient(circle at center, rgba(210,60,0,0.60) 0, rgba(210,60,0,0) 60%) no-repeat;
       transform-origin: calc(50% + 320px) calc(50% - 80px);
       animation: blobVertical 34s ease infinite reverse;
-      mix-blend-mode: screen;
+      mix-blend-mode: multiply;
     }
-    /* Mouse-follow blob */
+    /* Mouse-follow blob — warm orange glow */
     #goo-interactive {
       position: absolute;
       width: 100%; height: 100%;
       top: -50%; left: -50%;
-      background: radial-gradient(circle at center, rgba(255,238,0,0.40) 0, rgba(255,238,0,0) 50%) no-repeat;
+      background: radial-gradient(circle at center, rgba(255,180,0,0.50) 0, rgba(255,180,0,0) 50%) no-repeat;
       mix-blend-mode: screen;
-      opacity: 0.65;
+      opacity: 0.70;
     }
 
     @keyframes blobCircle {
@@ -1023,44 +1028,16 @@
     }
 
     /* ═══════════════════════════════════════════════════════════════
-       PARALLAX DUST / FLECK PARTICLES  (box-shadow technique)
-       Three layers drift downward at different speeds —
-       seamless loop via a duplicate child div at top: 2000px
+       CURSOR-REPULSION DUST  (canvas, desktop only)
     ═══════════════════════════════════════════════════════════════ */
-
-    /* downward drift: 0 → +2000px  (gravity / settling dust) */
-    @keyframes dustDrift {
-      from { transform: translateY(0); }
-      to   { transform: translateY(2000px); }
-    }
-
-    /* Shared wrapper: fixed, behind content, pointer-events off */
-    .dust-layer {
+    #dust-canvas {
       position: fixed;
-      top: 0; left: 0;
-      background: transparent;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
-      z-index: -1;
-      border-radius: 50%;    /* makes box-shadow dots render as circles */
-      /* shadows set by JS at runtime */
+      z-index: 1;             /* above background, below content */
     }
-    /* The "after" duplicate that fills the gap as the layer drifts away */
-    .dust-layer-repeat {
-      position: absolute;
-      left: 0;
-      top: -2000px;          /* sits above, slides into view as parent drifts down */
-      background: transparent;
-      border-radius: 50%;    /* must match parent for consistent circle rendering */
-    }
-
-    /* Layer sizing matches the star component (1px / 2px / 3px) */
-    #dust-s { width: 1px; height: 1px; }
-    #dust-m { width: 2px; height: 2px; }
-    #dust-l { width: 3px; height: 3px; }
-
-    #dust-s .dust-layer-repeat { width: 1px; height: 1px; }
-    #dust-m .dust-layer-repeat { width: 2px; height: 2px; }
-    #dust-l .dust-layer-repeat { width: 3px; height: 3px; }
 
   </style>
 </head>
@@ -1103,19 +1080,7 @@
     </div>
   </div>
 
-  <!-- ── Parallax dust / fleck layers (box-shadow technique) ── -->
-  <!-- Layer 1: fine dust — 700 particles, slow (65s) -->
-  <div id="dust-s" class="dust-layer" aria-hidden="true">
-    <div class="dust-layer-repeat"></div>
-  </div>
-  <!-- Layer 2: medium grit — 250 particles, mid (120s) -->
-  <div id="dust-m" class="dust-layer" aria-hidden="true">
-    <div class="dust-layer-repeat"></div>
-  </div>
-  <!-- Layer 3: coarse flecks — 100 particles, fast (180s) -->
-  <div id="dust-l" class="dust-layer" aria-hidden="true">
-    <div class="dust-layer-repeat"></div>
-  </div>
+  <!-- Cursor-repulsion dust canvas (desktop only, injected by JS) -->
 
   <!-- ════════════════════════════════════════════════════════════════
        NAVIGATION
@@ -1884,67 +1849,131 @@
     })();
 
     // ══════════════════════════════════════════════════════════════════════
-    // PARALLAX DUST / FLECK PARTICLES  (box-shadow technique)
-    // Translated from ParallaxStarsBackground — adapted for pottery studio:
-    //   • Earthy tones instead of white
-    //   • Downward drift (settling dust) instead of upward (space)
-    //   • Three layers: fine dust (65s), grit (120s), coarse flecks (180s)
-    //   • Each layer has a duplicate child at top:-2000px for seamless loop
+    // CURSOR-REPULSION DUST  (canvas, desktop only)
+    // • Particles sit still until the cursor comes near
+    // • Cursor pushes particles away — strong up-close, falls off with distance
+    // • Velocity decays slowly so particles coast to a stop
+    // • Particles that drift off-screen are gone for good (cleanable)
+    // • Skipped entirely on touch/mobile devices
     // ══════════════════════════════════════════════════════════════════════
     (function () {
+      // Skip on mobile / touch-primary devices
+      if (window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
 
-      // Earthy, studio-appropriate particle colours
-      // Using rgba so we can vary opacity per particle
-      const PALETTE = [
-        '#FFFFFF',  // pure white
-        '#FAF8F5',  // warm white
-        '#F5F0E8',  // cream
-        '#EDE6D6',  // light beige
-        '#E8DFD0',  // warm beige
-        '#DDD5C5',  // sand beige
-        '#F0EBE3',  // off-white
-        '#FBF9F6',  // near-white
-        '#E6E0D8',  // grey-beige
-        '#F2EDE6',  // parchment
+      // ── Canvas setup ──────────────────────────────────────────────────
+      const canvas = document.createElement('canvas');
+      canvas.id = 'dust-canvas';
+      canvas.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(canvas);
+      const ctx = canvas.getContext('2d');
+
+      function resize() {
+        canvas.width  = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      // ── Particle palette (warm tones on the red/orange bg) ────────────
+      const COLOURS = [
+        'rgba(255,255,255,{a})',   // white
+        'rgba(255,220,120,{a})',   // warm gold
+        'rgba(255,180,80,{a})',    // amber
+        'rgba(255,240,180,{a})',   // cream
+        'rgba(255,200,100,{a})',   // light orange
+        'rgba(255,255,200,{a})',   // pale yellow
+        'rgba(255,160,60,{a})',    // deep amber
       ];
 
-      // Generate `n` random box-shadow values spread across a 2000×2000px field
-      // Each shadow = one particle dot at (x,y) with a chosen colour
-      function buildShadows(n) {
-        let shadows = [];
-        for (let i = 0; i < n; i++) {
-          const x   = Math.floor(Math.random() * 2000);
-          const y   = Math.floor(Math.random() * 2000);
-          const col = PALETTE[Math.floor(Math.random() * PALETTE.length)];
-          shadows.push(`${x}px ${y}px ${col}`);
+      function randColour(opacity) {
+        const tpl = COLOURS[Math.floor(Math.random() * COLOURS.length)];
+        return tpl.replace('{a}', opacity.toFixed(2));
+      }
+
+      // ── Particle factory ──────────────────────────────────────────────
+      // Particles spawn across the full viewport
+      function makeParticle() {
+        const r = Math.random() < 0.6 ? 1 : (Math.random() < 0.7 ? 1.5 : 2.5);
+        return {
+          x:       Math.random() * canvas.width,
+          y:       Math.random() * canvas.height,
+          r:       r,
+          vx:      0,
+          vy:      0,
+          opacity: 0.15 + Math.random() * 0.55,
+          colour:  null,   // set below
+          alive:   true,
+        };
+      }
+
+      // Spawn initial particles
+      const COUNT = 1800;
+      const particles = [];
+      for (let i = 0; i < COUNT; i++) {
+        const p = makeParticle();
+        p.colour = randColour(p.opacity);
+        particles.push(p);
+      }
+
+      // ── Mouse tracking ─────────────────────────────────────────────────
+      let mx = -9999, my = -9999;
+      window.addEventListener('mousemove', e => {
+        mx = e.clientX;
+        my = e.clientY;
+      });
+      // When cursor leaves window, move it far away
+      document.addEventListener('mouseleave', () => { mx = -9999; my = -9999; });
+
+      // ── Physics constants ─────────────────────────────────────────────
+      const REPEL_RADIUS   = 140;   // px — how far the cursor pushes
+      const REPEL_STRENGTH = 6500;  // force multiplier
+      const FRICTION       = 0.88;  // velocity decay per frame (lower = slippier)
+
+      // ── Animation loop ─────────────────────────────────────────────────
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+
+          // Vector from cursor to particle
+          const dx = p.x - mx;
+          const dy = p.y - my;
+          const dist = Math.sqrt(dx * dx + dy * dy) || 0.001;
+
+          // Apply repulsion within radius
+          if (dist < REPEL_RADIUS) {
+            const force = REPEL_STRENGTH / (dist * dist);
+            p.vx += (dx / dist) * force;
+            p.vy += (dy / dist) * force;
+          }
+
+          // Integrate velocity
+          p.vx *= FRICTION;
+          p.vy *= FRICTION;
+          p.x  += p.vx;
+          p.y  += p.vy;
+
+          // Remove particles that drift off-screen (they're cleaned up!)
+          const margin = 10;
+          if (
+            p.x < -margin || p.x > canvas.width  + margin ||
+            p.y < -margin || p.y > canvas.height + margin
+          ) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          // Draw
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.colour;
+          ctx.fill();
         }
-        return shadows.join(', ');
+
+        requestAnimationFrame(tick);
       }
-
-      // Build shadows once per layer
-      const shadowsSmall  = buildShadows(2500);  // fine dust
-      const shadowsMedium = buildShadows(800);   // medium grit
-      const shadowsLarge  = buildShadows(350);   // coarse flecks
-
-      // Apply shadows + animation to each layer div + its repeat child
-      function applyLayer(id, shadows, durationSeconds, opacity) {
-        const el = document.getElementById(id);
-        if (!el) return;
-        const repeat = el.querySelector('.dust-layer-repeat');
-
-        // box-shadow on both the element and its duplicate
-        el.style.boxShadow     = shadows;
-        el.style.opacity       = opacity;
-        if (repeat) repeat.style.boxShadow = shadows;
-
-        // CSS animation: downward drift
-        el.style.animation =
-          `dustDrift ${durationSeconds}s linear infinite`;
-      }
-
-      applyLayer('dust-s', shadowsSmall,  65,  0.30);   // fine — slow, subtle
-      applyLayer('dust-m', shadowsMedium, 120, 0.45);   // grit — medium
-      applyLayer('dust-l', shadowsLarge,  180, 0.60);   // flecks — fast, visible
+      tick();
 
     })();
 
